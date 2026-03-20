@@ -29,7 +29,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
+      padding: 16px;
       box-shadow: 0 8px 30px rgba(0,0,0,0.06);
     }
 
@@ -37,24 +37,24 @@
       font-size: 36px;
       line-height: 1;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
     .quote {
-      font-size: 22px;
-      line-height: 1.5;
-      margin: 0 0 14px;
+      font-size: 18px;
+      line-height: 1.4;
+      margin: 0 0 8px;
       white-space: pre-wrap;
     }
 
     .author {
-      font-size: 15px;
+      font-size: 13px;
       color: var(--muted);
       margin: 0;
     }
 
     .footer {
-      margin-top: 18px;
+      margin-top: 10px;
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
@@ -64,8 +64,8 @@
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
+      padding: 8px 12px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -91,7 +91,7 @@
       { text: "На все смущения должно отвечать короткими словами: «Я отдал себя в волю Божию»", author: "Свт. Игнатий Брянчанинов" },
       { text: "Если скажешь про брата или сестру что-либо дурное, даже если это будет правда, то ты своей душе нанесешь неисцельную рану.", author: "прп. Никон Оптинский" },
       { text: "Кто сердится, тот лишается покрова Божиего. Нужно молиться без злопамятностию", author: "прп. Амвросий Оптинский" },
-      { text: "Ежели видишь, что злобные помыслы тайно в тебе действуют, отойдя, помолись Богу за оскорбивших тебя и проси помилования их молитвами: старайся всегда находить в себе вину, ежели в тот раз и не было вины, то за прежние грехи посылается укорение и для обличения нашего бедного устроения .", author: "прп. Лев Оптинский" },
+      { text: "Ежели видишь, что злобные помыслы тайно в тебе действуют, отойдя, помолись Богу за оскорбивших тебя и проси помилования их молитвами: старайся всегда находить в себе вину, ежели в тот раз и не было вины, то за прежние грехи посылается укорение и для обличения нашего бедного устроения.", author: "прп. Лев Оптинский" },
       { text: "Не судите, и не будете судимы; не осуждайте, и не будете осуждены; прощайте, и прощены будете", author: "От Луки 6:37" }
     ];
 
@@ -119,11 +119,10 @@
       quoteAuthor.textContent = item.author ? `— ${item.author}` : "";
     }
 
-    // Choose ONE mode.
-    // Mode A: same quote for the whole day
+    // Daily mode
     showQuote(getDailyIndex());
 
-    // Mode B: random quote every time the widget loads
+    // Random-on-load mode
     // showQuote(getRandomIndex());
 
     newQuoteBtn.addEventListener("click", () => {
