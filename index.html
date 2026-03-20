@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Widget</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+    }
+
+    .card {
+      width: min(100%, 700px);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+
+    .quote-mark {
+      font-size: 36px;
+      line-height: 1;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .quote {
+      font-size: 22px;
+      line-height: 1.5;
+      margin: 0 0 14px;
+      white-space: pre-wrap;
+    }
+
+    .author {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .footer {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #f9fafb;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="quote-mark">“</div>
+    <p class="quote" id="quoteText">Loading…</p>
+    <p class="author" id="quoteAuthor"></p>
+    <div class="footer">
+      <button id="newQuoteBtn">New quote</button>
+    </div>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "Потребно только себя и ближнего всевозможными способами поддерживать и успокаивать, а главный из всех способ: смиренное обращение ко Господу и возложение своей и ближнего немощи на Его всесильную помощь и спасение. Что невозможно исправить нам, то, без сомнения, возможно Богу, Которым живем и движемся.", author: "прп. Моисей Оптинский" },
+      { text: "Господь дотоле хранит душу твою, доколе ты хранишь язык твой.", author: "прп. Антоний Великий" },
+      { text: "На все смущения должно отвечать короткими словами: «Я отдал себя в волю Божию»", author: "Свт. Игнатий Брянчанинов" },
+      { text: "Если скажешь про брата или сестру что-либо дурное, даже если это будет правда, то ты своей душе нанесешь неисцельную рану.", author: "прп. Никон Оптинский" },
+      { text: "Кто сердится, тот лишается покрова Божиего. Нужно молиться без злопамятностию", author: "прп. Амвросий Оптинский" },
+      { text: "Ежели видишь, что злобные помыслы тайно в тебе действуют, отойдя, помолись Богу за оскорбивших тебя и проси помилования их молитвами: старайся всегда находить в себе вину, ежели в тот раз и не было вины, то за прежние грехи посылается укорение и для обличения нашего бедного устроения .", author: "прп. Лев Оптинский" },
+      { text: "Не судите, и не будете судимы; не осуждайте, и не будете осуждены; прощайте, и прощены будете", author: "От Луки 6:37" }
+    ];
+
+    const quoteText = document.getElementById("quoteText");
+    const quoteAuthor = document.getElementById("quoteAuthor");
+    const newQuoteBtn = document.getElementById("newQuoteBtn");
+
+    function getDailyIndex() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const start = new Date(yyyy, 0, 0);
+      const diff = today - start;
+      const oneDay = 1000 * 60 * 60 * 24;
+      const dayOfYear = Math.floor(diff / oneDay);
+      return dayOfYear % quotes.length;
+    }
+
+    function getRandomIndex() {
+      return Math.floor(Math.random() * quotes.length);
+    }
+
+    function showQuote(index) {
+      const item = quotes[index];
+      quoteText.textContent = item.text;
+      quoteAuthor.textContent = item.author ? `— ${item.author}` : "";
+    }
+
+    // Choose ONE mode.
+    // Mode A: same quote for the whole day
+    showQuote(getDailyIndex());
+
+    // Mode B: random quote every time the widget loads
+    // showQuote(getRandomIndex());
+
+    newQuoteBtn.addEventListener("click", () => {
+      let next = getRandomIndex();
+      if (quotes.length > 1) {
+        while (quotes[next].text === quoteText.textContent) {
+          next = getRandomIndex();
+        }
+      }
+      showQuote(next);
+    });
+  </script>
+</body>
+</html>
